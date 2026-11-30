@@ -38,25 +38,39 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("project/app/build.gradle.kts")
+
+          p = Path("project/rar_project/app/build.gradle.kts")
           s = p.read_text()
-          s = s.replace(
-              "android {",
-              """android {
+
+          if "compileOptions {" not in s:
+              s = s.replace(
+                  "android {",
+                  """android {
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
                   targetCompatibility = JavaVersion.VERSION_17
               }""",
-              1
-          )
+                  1
+              )
+
+          if "KotlinCompile" not in s:
+              s += """
+
+          tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          """
+
           p.write_text(s)
           PY
 
       - name: Build APK
-        working-directory: project
+        working-directory: project/rar_project
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: RarestAnswerFinder-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/rar_project/app/build/outputs/apk/debug/app-debug.apk
