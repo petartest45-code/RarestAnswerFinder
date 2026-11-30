@@ -32,7 +32,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -o "RarestAnswerFinder-Android-Project-POSTO-KOSTA.zip(3)" -d project
+        run: unzip -o "RarestAnswerFinder-Android-Project-POSTO-KOSTA(3).zip" -d project
 
       - name: Fix Java and Kotlin targets
         run: |
